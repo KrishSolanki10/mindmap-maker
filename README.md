@@ -1,25 +1,87 @@
-# 🧠 IdeaGraph – Mind Map & Flow Diagram Tool
+<h1 align="center">🧠 MindMap Maker (IdeaGraph)</h1>
 
-IdeaGraph is a lightweight, browser-based tool to visually organize ideas,
-concepts, and workflows using a node-and-connection system inspired by
-DBMS ER diagrams and flowcharts.
+<p align="center">
+  <b>A visual tool to design mind maps, flowcharts, and ER-diagram style structures.</b>
+</p>
 
-This project focuses on clarity, structure, and logical relationships
-rather than traditional artistic mind-maps.
+<p align="center">
+  <i>Structured thinking · Clear relationships · Visual logic</i>
+</p>
 
-## ✨ Features
-- Create nodes representing ideas or entities
-- Drag and arrange nodes freely
-- Connect nodes to define relationships
-- Clean, minimal, system-design inspired UI
+<hr>
 
-## 🛠 Tech Stack
-- HTML
-- CSS
-- JavaScript (Canvas / SVG)
+<h2>📌 Overview</h2>
 
-## 🎯 Purpose
-Built as part of my journey to rebuild strong logical thinking,
-visual system design skills, and practical frontend engineering.
+<p>
+MindMap Maker (IdeaGraph) is a browser-based visual tool that allows users to create
+nodes and connect them using logical relationships, inspired by DBMS ER diagrams
+and system-design flowcharts.
+</p>
 
-More features will be added incrementally.
+<p>
+Unlike traditional artistic mind maps, this project focuses on <b>clarity, structure,
+and relationships</b> between entities.
+</p>
+
+<hr>
+
+<h2>✨ Features</h2>
+
+<ul>
+  <li>Create different node types (Entity, Process, Decision)</li>
+  <li>Drag and reposition nodes freely</li>
+  <li>Connect nodes to represent relationships</li>
+  <li>Canvas-based workspace with grid layout</li>
+  <li>Inspector panel for node details</li>
+  <li>Minimal, system-design inspired UI</li>
+</ul>
+
+<hr>
+
+<h2>🛠 Tech Stack</h2>
+
+<ul>
+  <li><b>HTML</b> – Structure and layout</li>
+  <li><b>CSS</b> – Dark professional UI styling</li>
+  <li><b>JavaScript</b> – Node interaction, dragging, and connections</li>
+</ul>
+
+<hr>
+
+<h2>🎯 Purpose</h2>
+
+<p>
+This project was built to strengthen:
+</p>
+
+<ul>
+  <li>Logical thinking and visual problem solving</li>
+  <li>Understanding of node-relationship systems</li>
+  <li>Frontend fundamentals without frameworks</li>
+  <li>Designing tools rather than static pages</li>
+</ul>
+
+<p>
+It also serves as a foundation for more advanced features such as saving diagrams,
+exporting visuals, and complex relationship handling.
+</p>
+
+<hr>
+
+<h2>🚀 Future Improvements</h2>
+
+<ul>
+  <li>Add relationship labels and arrows</li>
+  <li>Save and load diagrams (JSON)</li>
+  <li>Export diagram as image</li>
+  <li>Zoom and pan canvas</li>
+  <li>Keyboard shortcuts for faster workflow</li>
+</ul>
+
+<hr>
+
+<h2 align="center">🌱 Built as part of continuous learning and skill rebuilding</h2>
+
+<p align="center">
+  <b>— Krish Solanki</b>
+</p>
