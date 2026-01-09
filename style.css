@@ -1,54 +1,564 @@
+/* ================= GLOBAL ================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 body {
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e5e7eb;
   height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: #0f172a;
-  color: #e5e7eb;
 }
 
-header {
-  padding: 16px;
-  text-align: center;
-  background: #020617;
+/* ================= HEADER ================= */
+.app-header {
+  height: 70px;
+  padding: 0 24px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 100;
 }
 
-header p {
-  font-size: 14px;
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand span {
+  font-size: 12px;
   opacity: 0.7;
 }
 
-.toolbar {
+.header-actions {
   display: flex;
-  align-items: center;
   gap: 10px;
-  padding: 10px;
-  background: #020617;
 }
 
-button {
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: none;
+.header-actions button {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
   cursor: pointer;
-  background: #38bdf8;
-  color: #020617;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.header-actions button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.header-actions button:active {
+  transform: translateY(0);
+}
+
+/* ================= LAYOUT ================= */
+.app-container {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ================= TOOLBAR ================= */
+.toolbar {
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.95);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.toolbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toolbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.toolbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.toolbar h3 {
+  font-size: 13px;
+  margin-bottom: 12px;
+  margin-top: 16px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toolbar h3:first-child {
+  margin-top: 0;
+}
+
+.tool-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(2px);
+}
+
+.tool-btn:active {
+  transform: translateX(0);
+}
+
+.tool-btn.active {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ================= CANVAS WRAPPER ================= */
+.canvas-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #0a0e1a;
+}
+
+/* ================= CANVAS ================= */
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  transform-origin: center center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+/* ================= NODE BASE ================= */
+.node {
+  position: absolute;
+  min-width: 180px;
+  max-width: 300px;
+  padding: 16px;
+  border-radius: 12px;
+  cursor: grab;
+  user-select: none;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  z-index: 10;
+}
+
+.node:hover {
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transform: translateY(-2px);
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.node.selected {
+  border-color: #38bdf8;
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 2px #38bdf8,
+    0 0 30px rgba(56, 189, 248, 0.4);
+  transform: translateY(-2px);
+}
+
+.node.dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+  z-index: 1000;
+}
+
+/* ================= NODE HEADER ================= */
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.node-title {
+  font-weight: 600;
+  font-size: 15px;
+  flex: 1;
+  outline: none;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 4px;
+  word-wrap: break-word;
+  min-height: 24px;
+}
+
+.node-title:focus {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.node-title:empty:before {
+  content: "Unnamed";
+  opacity: 0.4;
+}
+
+.node-type {
+  font-size: 11px;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+/* ================= NODE DELETE BUTTON ================= */
+.node-delete {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.node:hover .node-delete {
+  opacity: 1;
+}
+
+.node-delete:hover {
+  background: rgba(239, 68, 68, 0.4);
+  border-color: rgba(239, 68, 68, 0.8);
+  transform: scale(1.1);
+}
+
+/* ================= NODE TYPES ================= */
+.entity {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.4),
+    rgba(15, 118, 110, 0.3)
+  );
+}
+
+.entity:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.5),
+    rgba(15, 118, 110, 0.4)
+  );
+}
+
+.process {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.4),
+    rgba(88, 28, 135, 0.3)
+  );
+}
+
+.process:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.5),
+    rgba(88, 28, 135, 0.4)
+  );
+}
+
+.decision {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.4),
+    rgba(180, 83, 9, 0.3)
+  );
+}
+
+.decision:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.5),
+    rgba(180, 83, 9, 0.4)
+  );
+}
+
+/* ================= INSPECTOR ================= */
+.inspector {
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.95);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.inspector::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspector::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.inspector::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.inspector h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
   font-weight: 600;
 }
 
-.hint {
+.inspector h4 {
   font-size: 13px;
+  margin-bottom: 12px;
+  margin-top: 20px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inspector-empty {
+  text-align: center;
+  padding: 40px 20px;
+  opacity: 0.5;
+}
+
+.inspector-empty p {
+  font-size: 13px;
+}
+
+.inspector-stats {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.inspector-stats p {
+  font-size: 13px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.inspector-stats span {
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+/* ================= FORM GROUPS ================= */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 12px;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+/* ================= DANGER BUTTON ================= */
+.danger-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.danger-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(239, 68, 68, 0.8);
+  transform: translateY(-1px);
+}
+
+.danger-btn:active {
+  transform: translateY(0);
+}
+
+/* ================= SVG CONNECTIONS ================= */
+svg {
+  pointer-events: none;
+  z-index: 1;
+}
+
+svg line {
+  stroke-width: 2.5;
+  stroke: #94a3b8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  shape-rendering: geometricPrecision;
+}
+
+svg line.selected {
+  stroke: #38bdf8;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+}
+
+svg line:hover {
+  stroke: #cbd5e1;
+  stroke-width: 3;
+}
+
+/* ================= FOOTER ================= */
+.app-footer {
+  padding: 12px 20px;
+  text-align: right;
+  background: rgba(2, 6, 23, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.app-footer p {
+  font-size: 12px;
   opacity: 0.6;
 }
 
-canvas {
-  flex: 1;
-  background: #020617;
-  cursor: crosshair;
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 200px 1fr 260px;
+  }
+}
+
+@media (max-width: 992px) {
+  .app-container {
+    grid-template-columns: 180px 1fr 240px;
+  }
+  
+  .toolbar {
+    padding: 15px;
+  }
+  
+  .inspector {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  .toolbar {
+    display: none;
+  }
+  
+  .inspector {
+    display: none;
+  }
+  
+  .brand span {
+    display: none;
+  }
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.connecting {
+  animation: pulse 1s ease-in-out infinite;
 }

@@ -2,24 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>MindMap Maker</title>
+  <title>IdeaGraph | Mind Map & Flow Designer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- External CSS -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
+
 <body>
 
-  <header>
-    <h1>MindMap Maker</h1>
-    <p>Visualize ideas. Connect thoughts.</p>
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand">
+      <h1>IdeaGraph</h1>
+      <span>Visualize logic · Design systems · Connect ideas</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="exportBtn">📥 Export</button>
+      <button id="clearBtn">🗑️ Clear</button>
+    </div>
   </header>
 
-  <div class="toolbar">
-    <button id="addNode">➕ Add Node</button>
-    <span class="hint">Click two nodes to connect</span>
+  <!-- Main Layout -->
+  <div class="app-container">
+
+    <!-- Left Toolbar -->
+    <aside class="toolbar">
+      <h3>Nodes</h3>
+      <button class="tool-btn" data-type="entity">➕ Entity</button>
+      <button class="tool-btn" data-type="process">➕ Process</button>
+      <button class="tool-btn" data-type="decision">➕ Decision</button>
+
+      <h3>Relations</h3>
+      <button class="tool-btn" id="connectMode">🔗 Connect</button>
+      <button class="tool-btn" id="deleteMode">🗑️ Delete</button>
+
+      <h3>Utilities</h3>
+      <button class="tool-btn" id="autoArrange">📐 Auto Arrange</button>
+      <button class="tool-btn" id="zoomIn">🔍+ Zoom In</button>
+      <button class="tool-btn" id="zoomOut">🔍- Zoom Out</button>
+    </aside>
+
+    <!-- Canvas Area -->
+    <main class="canvas-wrapper">
+      <div class="canvas" id="canvas">
+
+        <!-- Sample Nodes -->
+        <div class="node entity" style="top:120px; left:120px;" data-id="node-1">
+          <div class="node-header">
+            <div class="node-title" contenteditable="true">User</div>
+            <button class="node-delete" title="Delete Node">×</button>
+          </div>
+          <div class="node-type">Entity</div>
+        </div>
+
+        <div class="node process" style="top:300px; left:360px;" data-id="node-2">
+          <div class="node-header">
+            <div class="node-title" contenteditable="true">Login Process</div>
+            <button class="node-delete" title="Delete Node">×</button>
+          </div>
+          <div class="node-type">Process</div>
+        </div>
+
+        <div class="node decision" style="top:120px; left:620px;" data-id="node-3">
+          <div class="node-header">
+            <div class="node-title" contenteditable="true">Authenticated?</div>
+            <button class="node-delete" title="Delete Node">×</button>
+          </div>
+          <div class="node-type">Decision</div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector">
+      <h3>Inspector</h3>
+
+      <div id="inspectorContent">
+        <div class="inspector-empty">
+          <p>Select a node to edit properties</p>
+        </div>
+      </div>
+
+      <div id="inspectorForm" style="display: none;">
+        <div class="form-group">
+          <label>Node Name</label>
+          <input type="text" id="nodeName" placeholder="Enter node name" />
+        </div>
+
+        <div class="form-group">
+          <label>Node Type</label>
+          <select id="nodeType">
+            <option value="entity">Entity</option>
+            <option value="process">Process</option>
+            <option value="decision">Decision</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="nodeDescription" placeholder="Optional notes..."></textarea>
+        </div>
+
+        <button id="deleteNodeBtn" class="danger-btn">Delete Node</button>
+      </div>
+
+      <div class="inspector-stats">
+        <h4>Canvas Stats</h4>
+        <p>Nodes: <span id="nodeCount">3</span></p>
+        <p>Connections: <span id="connectionCount">0</span></p>
+      </div>
+    </aside>
+
   </div>
 
-  <canvas id="canvas"></canvas>
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>IdeaGraph © 2026 · Built by Krish Solanki</p>
+  </footer>
 
+  <!-- External JS -->
   <script src="script.js"></script>
 </body>
 </html>
