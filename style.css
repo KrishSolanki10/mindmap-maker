@@ -1,0 +1,54 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+header {
+  padding: 16px;
+  text-align: center;
+  background: #020617;
+}
+
+header p {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #020617;
+}
+
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+canvas {
+  flex: 1;
+  background: #020617;
+  cursor: crosshair;
+}
